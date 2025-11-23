@@ -1,0 +1,586 @@
+
+/* ======================================================= */
+/* 2. تنسيقات الهيدر والكونسول (Header & Console Styles)   */
+/* ======================================================= */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 80px 5%;
+    /* التدرج اللوني الجديد بناءً على المتغيرات */
+    background: linear-gradient(135deg, var(--bg) 0%, var(--surface) 100%);
+    color: var(--text-light);
+    min-height: 550px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--surface);
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+}
+
+.chapter-label {
+    color: var(--accent); /* البرتقالي للعنوان الصغير */
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--text-light);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.hero-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+/* تنسيقات الأزرار العامة */
+.btn {
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+    display: inline-block;
+}
+
+/* الزر الأساسي (Primary) */
+.btn.primary {
+    background-color: var(--accent);
+    color: var(--text-dark); /* نص داكن لضمان التباين */
+}
+.btn.primary:hover {
+    background-color: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+/* الزر الثانوي (Ghost) */
+.btn.ghost {
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    background: transparent;
+}
+.btn.ghost:hover {
+    background-color: rgba(255, 127, 17, 0.1); /* خلفية شفافة برتقالية */
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------------------- */
+/* نافذة الكونسول (Console Window Styles)                  */
+/* ------------------------------------------------------- */
+
+.live-console-wrapper {
+    flex: 1;
+    min-width: 320px;
+    max-width: 500px;
+}
+
+.console-window {
+    background-color: #000000; /* أسود نقي لتباين الكونسول */
+    border-radius: 8px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border: 1px solid var(--surface);
+    overflow: hidden;
+    font-family: 'Courier New', monospace; /* خط مخصص للكود */
+}
+
+/* شريط العنوان للنافذة */
+.window-bar {
+    background-color: var(--surface);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #333;
+}
+
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.red { background-color: #ff5f56; }
+.yellow { background-color: #ffbd2e; }
+.green { background-color: #27c93f; }
+
+.window-title {
+    margin-right: auto; /* يدفع العنوان لليمين (أو لليسار حسب RTL) */
+    margin-left: 10px; 
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+/* جسم الكونسول (منطقة عرض النتائج) */
+.console-body {
+    height: 200px;
+    padding: 15px;
+    overflow-y: auto;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    background-color: #0f0f0f;
+    border-bottom: 1px solid var(--surface);
+}
+
+/* تنسيق أسطر السجل (Logs) */
+.log-entry { margin-bottom: 5px; line-height: 1.4; }
+.log-entry.system { color: var(--muted); } /* تعليقات النظام */
+.log-entry.user { color: var(--accent); font-weight: bold; } /* مدخلات المستخدم */
+.log-entry.result { 
+    color: var(--accent-soft); 
+    margin-bottom: 15px; 
+    padding-left: 10px; 
+    border-left: 2px solid var(--surface); 
+} 
+.log-entry.error { color: #ff5f56; } /* رسائل الخطأ */
+
+/* مجموعة إدخال الكود */
+.console-input-group {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--surface);
+}
+
+.prompt { 
+    color: var(--accent); 
+    margin-left: 10px; 
+    font-weight: bold; 
+}
+
+.console-input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    outline: none;
+}
+
+/* زر التنفيذ */
+.run-btn {
+    background-color: var(--accent);
+    color: var(--text-dark);
+    border: none;
+    padding: 6px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.run-btn:hover { 
+    background-color: var(--accent-soft); 
+}
+
+/* الأزرار السريعة أسفل الكونسول */
+.quick-snippets {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.quick-snippets span {
+    font-size: 0.85rem;
+}
+
+.quick-snippets button {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+}
+
+.quick-snippets button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background-color: rgba(255, 127, 17, 0.1);
+}
+
+/* ================= Flexbox Styles ================= */
+
+.flex-container {
+    display: flex;
+    min-height: 250px; 
+    background-color: #eaf1f8;
+    border: 3px solid var(--main-color);
+    margin-top: 20px;
+    padding: 10px;
+    gap: 10px; 
+    transition: all 0.5s ease; /* هذا يضمن الانتقال السلس للخواص */
+    
+    /* الخصائص الافتراضية */
+    flex-direction: row; 
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.flex-item {
+    background-color: var(--navbar-accent);
+    color: var(--navbar-text);
+    min-width: 80px;
+    height: 70px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border: 1px solid var(--bg);
+    border-radius: 4px;
+    transition: all 0.3s;
+    font-size: 1.2em;
+}
+
+
+/* ================= 2. Grid Styles ================= */
+
+.grid-container {
+    display: grid;
+    /* Default properties that JS will manipulate */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 20px; /* القيمة الافتراضية للمسافة */
+    padding: 10px;
+    margin-top: 20px;
+    border: 3px solid var(--accent-color);
+    transition: all 0.3s ease;
+}
+
+.grid-item {
+    background-color: var(--item-bg);
+    padding: 25px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.grid-item:hover {
+    transform: scale(1.03); 
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); 
+}
+
+
+/* ================= 3. Media Queries Styles ================= */
+
+.mq-container {
+    width: 95%; /* Default width (Mobile-First) */
+    background-color: #f7e1e1; /* Default Color (Light Red) */
+    padding: 15px;
+    border: 2px solid var(--accent-color);
+    margin: 20px auto;
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column; /* Default layout: Stacked vertically */
+    gap: 10px;
+}
+
+.mq-output {
+    font-weight: bold;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #c62828;
+}
+
+.mq-item {
+    background-color: white;
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: center;
+}
+
+/* First Breakpoint (Tablets) - Screens larger than 600px */
+@media (min-width: 600px) {
+    .mq-container {
+        width: 80%; 
+        background-color: #fff9e6; /* Color changes to Light Yellow */
+        flex-direction: row; /* Layout changes to horizontal (Flexbox row) */
+        justify-content: space-around;
+    }
+}
+
+/* Second Breakpoint (Desktops) - Screens larger than 1024px */
+@media (min-width: 1024px) {
+    .mq-container {
+        width: 70%; 
+        background-color: #e8f9e8; /* Color changes to Light Green */
+        border-color: var(--main-color);
+        padding: 25px;
+    }
+}
+
+
+
+
+/* ================= 4. CSS Variables Styles (Themes) ================= */
+
+/* تعريف المتغيرات الافتراضية للثيم الفاتح في :root */
+:root {
+    /* (يجب أن يكون لديك بالفعل المتغيرات الأساسية مثل --main-color و --accent-color) */
+    
+    /* متغيرات الثيم الديناميكية الجديدة */
+    --theme-bg-color: #f0f0f0; 
+    --theme-text-color: #333333;
+    --theme-accent-color: #008cba; 
+}
+
+.theme-box {
+    width: 350px;
+    padding: 25px;
+    margin: 20px auto;
+    border-radius: 8px;
+    transition: all 0.5s ease; /* للتبديل السلس بين الثيمات */
+    
+    /* تطبيق المتغيرات */
+    background-color: var(--theme-bg-color);
+    color: var(--theme-text-color);
+    border: 3px solid var(--theme-accent-color);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.theme-text {
+    margin-bottom: 10px;
+}
+
+.theme-button {
+    /* زر يستخدم لون التمييز */
+    background-color: var(--theme-accent-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.theme-button:hover {
+    background-color: #005a78;
+}
+
+
+
+
+/* ================= 6. Animations Styles ================= */
+
+/* تعريف الحركة الأساسية: الدوران 360 درجة */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animated-box {
+    width: 100px;
+    height: 100px;
+    border: 10px solid #f3f3f3;
+    border-top: 10px solid var(--accent); /* استخدام لون التمييز */
+    border-radius: 50%;
+    margin: 20px auto; /* توسيط */
+    
+    /* الخصائص الافتراضية التي سيتحكم بها JS */
+    animation: spin 2s linear infinite;
+}
+
+
+
+/* ================= 7. Gradients Styles ================= */
+
+.gradient-box {
+    width: 100%;
+    max-width: 500px;
+    height: 150px;
+    margin: 20px auto;
+    padding: 15px;
+    text-align: center;
+    color: var(--bg);
+    font-size: 1.5em;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    
+    /* الخاصية الافتراضية التي سيتحكم بها JS */
+    background-image: linear-gradient(to right, #008cba, #64b5f6);
+    transition: background-image 0.5s ease; /* Transition لجعل التغيير سلسًا */
+}
+
+
+/* ================= 8. Shadows Styles ================= */
+
+.shadow-box {
+    width: 300px;
+    height: 180px;
+    padding: 15px;
+    margin: 40px auto;
+    background-color: var(--item-bg);
+    color: var(--main-color);
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.2s ease; /* لضمان سلاسة التغييرات */
+    
+    /* الخصائص الافتراضية للظل */
+    box-shadow: 5px 10px 15px rgba(0, 0, 0, 0.5);
+}
+
+#shadowText {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--navbar-accent);
+    /* الخصائص الافتراضية لظل النص */
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+    transition: all 0.2s ease;
+}
+
+
+/* ================= 5. Transitions & Transforms Styles ================= */
+/* (تأكد من وجود هذا الكود في ملف styles.css) */
+
+.transform-box {
+    width: 250px;
+    height: 150px;
+    padding: 15px;
+    margin: 40px auto;
+    background-color: var(--bg);
+    color: var(--accent);
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    
+    /* المفتاح: تحديد مدة الانتقال لجميع الخواص */
+    transition: all 0.5s ease; 
+    
+    /* ضبط Transform الافتراضي ليتم تفعيله عبر JS عند الهوفر */
+    transform: none; 
+}
+/* لا حاجة لـ :hover في CSS، سيتم التحكم بها بالكامل عبر JavaScript */
+
+
+
+/* ================= 5. Transitions Styles (الشامل) ================= */
+
+.transition-box {
+    width: 250px;
+    height: 150px;
+    padding: 15px;
+    margin: 40px auto;
+    background-color: var(--bg); /* خاصية اللون */
+    color: var(--accent);
+    font-weight: bold;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    
+    /* هنا سنقوم بإزالة خاصية transition ونعتمد على JS لتعيين الخواص الأربع */
+}
+
+/* التأثيرات التي نريد التحكم في انتقالها */
+.transition-box:hover {
+    transform: scale(1.4); /* خاصية Transform */
+    background-color: var(--accent);
+    color: var(--bg); /* خاصية background-color */
+    border-radius: 50%; /* خاصية أخرى للتوضيح */
+}
+
+
+/* ================= 6. Animations Styles ================= */
+
+/* تعريف الحركة: الدوران من 0 إلى 360 درجة */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animated-box {
+    width: 100px;
+    height: 100px;
+    border: 10px solid #f3f3f3;
+    border-top: 10px solid var(--accent); /* استخدام لون التمييز */
+    border-radius: 50%;
+    margin: 20px auto; /* توسيط */
+    
+    /* الخصائص الافتراضية التي سيتحكم بها JS */
+    animation: spin 2s linear infinite;
+}
+
+
+
+/* ================= 7. Image Styling Styles ================= */
+
+/* Object-fit Demo Styles */
+.fit-container {
+    width: 300px;
+    height: 150px; /* حاوية بأبعاد مختلفة (مستطيلة) */
+    margin: 20px auto;
+    border: 3px dashed var(--main-color);
+    overflow: hidden;
+}
+
+.fitable-image {
+    width: 100%;
+    height: 100%;
+    /* خاصية object-fit يتم التحكم فيها عبر JavaScript */
+}
+
+/* Filter Demo Styles */
+.filter-image-container {
+    width: 100%;
+    max-width: 350px;
+    margin: 20px auto;
+    border: 3px solid var(--navbar-accent);
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.filterable-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.5s ease; /* لضمان سلاسة التغيير عند سحب السلايدر */
+    /* خاصية filter يتم التحكم فيها عبر JavaScript */
+}
+
+.fit-container {
+    border: 5px solid var(--accent);
+}

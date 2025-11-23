@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفصل الخامس - مختبرات التخطيط المتقدمة</title>
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+    <button id="back-to-top" aria-label="العودة إلى أعلى الصفحة">⬆</button>
+    <nav class="main-nav">
+        <div class="logo">
+            <span class="logo-icon">⬛</span>
+            <span>مدخل إلى تطوير الويب الحديث</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href=".">الرئيسية</a></li>
+            <li><a href="pages/HTML.html">HTML</a></li>
+            <li><a href="pages/Cascading_Style_Sheet.html">CSS</a></li>
+            <li><a href="pages/JavaScript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="intro">
+        <div class="hero-content">
+            <p class="chapter-label">الفصل الخامس</p>
+            <h1>هندسة التخطيط: وحدات تفاعلية لكل مفهوم</h1>
+            <p>
+                هذه الصفحة عبارة عن ملعب حيّ لمفاهيم CSS المتقدمة. اختر الوحدة، بدّل القيم،
+                وراقب الاستجابة الفورية. من display إلى pseudo-elements ستتدرج بين
+                الصناديق، الطفو، التموضع، بناء القوائم، وتصميم محددات ذكية.
+            </p>
+            <div class="hero-actions">
+                <a class="btn primary" href="#display">ابدأ من خاصية display</a>
+                <a class="btn ghost" href="#position">انتقل إلى تمارين التموضع</a>
+            </div>
+        </div>
+        <form class="note-form" id="note-form">
+            <h2>دفتر الملاحظات</h2>
+            <label for="note-entry">اختر ملاحظة جاهزة لإضافتها:</label>
+            <select id="note-entry" class="choice-select">
+                <option value="">— اختر ملاحظة —</option>
+                <option value="شريط التنقل الثابت يعتمد على position: fixed و z-index مرتفع.">شريط التنقل الثابت يعتمد على position: fixed و z-index مرتفع.</option>
+                <option value="inline-block يسمح بالتجاور مع إمكانية تعديل العرض والارتفاع.">inline-block يسمح بالتجاور مع إمكانية تعديل العرض والارتفاع.</option>
+                <option value="float يُخرج العنصر من التدفق ويستدعي clearfix لاحتواء الحاوية.">float يُخرج العنصر من التدفق ويستدعي clearfix لاحتواء الحاوية.</option>
+                <option value=":hover و :focus يعطيان تغذية راجعة غنية عند التفاعل مع الروابط والأزرار.">:hover و :focus يعطيان تغذية راجعة غنية عند التفاعل مع الروابط والأزرار.</option>
+                <option value="::before و ::after تضيفان محتوىً زائفاً دون تعديل HTML.">::before و ::after تضيفان محتوىً زائفاً دون تعديل HTML.</option>
+            </select>
+            <button type="submit" class="btn secondary">إضافة للمخطط</button>
+            <ul id="note-list" aria-live="polite"></ul>
+        </form>
+    </header>
+
+    <main>
+        <!-- <section class="section display-unit" id="display">
+            <h2>الوحدة الأولى: display - قلب سلوك العناصر</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                فهم كيف تغيّر قيم display القواعد الفيزيائية للصندوق، ولماذا يعتمد بناء
+                التخطيطات على الانتقال الذكي بين block و inline و inline-block و none قبل
+                لمس أي خصائص متقدمة.
+            </div>
+            <p>
+                تحكّم في تدفق العناصر وشاهد الفرق مباشرة. كل عنصر هنا يستجيب لأزرارك ويشرح
+                لماذا block, inline, inline-block و none تُعد أساس أي تخطيط.
+            </p>
+            <div class="widget switcher" id="display-switcher">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        راقب العناصر الثلاثة كأنها نماذج من صفحات حقيقية: النص الافتتاحي،
+                        رابط داخل فقرة، وزر دعوة لاتخاذ إجراء. غيّر قيم display ولاحظ كيف
+                        يتحكم القرار في ما إذا كان العنصر يستهلك السطر كاملاً أو يتجاور مع
+                        غيره أو يختفي من التدفق تماماً.
+                    </p>
+                </div>
+                <div class="widget-header">
+                    <h3>النموذج (أ): لعبة المُبدِّل</h3>
+                    <p>اضغط على القيمة المطلوبة لكل عنصر ثم جرّب أبعاده لتلاحظ القيود.</p>
+                </div>
+                <div class="switcher-grid">
+                    <article class="switcher-item" data-element-id="node-block">
+                        <div class="switcher-demo" aria-label="عنصر block">
+                            <div id="node-block" class="display-node" data-display="block">أنا عنصر Block (div)</div>
+                        </div>
+                        <div class="display-buttons" role="group" aria-label="خيارات display">
+                            <button type="button" data-target="node-block" data-display-value="block">block</button>
+                            <button type="button" data-target="node-block" data-display-value="inline">inline</button>
+                            <button type="button" data-target="node-block" data-display-value="inline-block">inline-block</button>
+                            <button type="button" data-target="node-block" data-display-value="none">none</button>
+                        </div>
+                        <div class="size-controls" data-controls-for="node-block">
+                            <label>العرض
+                                <input type="range" min="80" max="360" value="220" data-target="node-block" data-dimension="width" />
+                            </label>
+                            <label>الارتفاع
+                                <input type="range" min="30" max="200" value="80" data-target="node-block" data-dimension="height" />
+                            </label>
+                        </div>
+                        <p class="inline-tip" data-message-for="node-block" data-inline-msg="العناصر من نوع inline لا تقبل width/height مخصّصين." data-none-msg="العنصر مخفي حالياً باستخدام display: none." hidden>العناصر من نوع inline لا تقبل width/height مخصّصين.</p>
+                    </article>
+                    <article class="switcher-item" data-element-id="node-inline">
+                        <div class="switcher-demo" aria-label="عنصر inline">
+                            <a id="node-inline" class="display-node anchor" data-display="inline">أنا عنصر Inline (&lt;a&gt;)</a>
+                        </div>
+                        <div class="display-buttons" role="group" aria-label="خيارات display">
+                            <button type="button" data-target="node-inline" data-display-value="block">block</button>
+                            <button type="button" data-target="node-inline" data-display-value="inline">inline</button>
+                            <button type="button" data-target="node-inline" data-display-value="inline-block">inline-block</button>
+                            <button type="button" data-target="node-inline" data-display-value="none">none</button>
+                        </div>
+                        <div class="size-controls" data-controls-for="node-inline">
+                            <label>العرض
+                                <input type="range" min="60" max="320" value="160" data-target="node-inline" data-dimension="width" />
+                            </label>
+                            <label>الارتفاع
+                                <input type="range" min="24" max="180" value="64" data-target="node-inline" data-dimension="height" />
+                            </label>
+                        </div>
+                        <p class="inline-tip" data-message-for="node-inline" data-inline-msg="inline = لا أبعاد مخصصة. جرّب inline-block لمعالجة ذلك." data-none-msg="العنصر مخفي حالياً باستخدام display: none." hidden>inline = لا أبعاد مخصصة. جرّب inline-block لمعالجة ذلك.</p>
+                    </article>
+                    <article class="switcher-item" data-element-id="node-inlineblock">
+                        <div class="switcher-demo" aria-label="عنصر inline-block">
+                            <button id="node-inlineblock" class="display-node button" data-display="inline-block">أنا عنصر Inline-block (&lt;button&gt;)</button>
+                        </div>
+                        <div class="display-buttons" role="group" aria-label="خيارات display">
+                            <button type="button" data-target="node-inlineblock" data-display-value="block">block</button>
+                            <button type="button" data-target="node-inlineblock" data-display-value="inline">inline</button>
+                            <button type="button" data-target="node-inlineblock" data-display-value="inline-block">inline-block</button>
+                            <button type="button" data-target="node-inlineblock" data-display-value="none">none</button>
+                        </div>
+                        <div class="size-controls" data-controls-for="node-inlineblock">
+                            <label>العرض
+                                <input type="range" min="80" max="320" value="200" data-target="node-inlineblock" data-dimension="width" />
+                            </label>
+                            <label>الارتفاع
+                                <input type="range" min="36" max="200" value="72" data-target="node-inlineblock" data-dimension="height" />
+                            </label>
+                        </div>
+                        <p class="inline-tip" data-message-for="node-inlineblock" data-inline-msg="inline لا يقبل الأبعاد، لكن inline-block يحل المشكلة." data-none-msg="العنصر مخفي حالياً باستخدام display: none." hidden>inline لا يقبل الأبعاد، لكن inline-block يحل المشكلة.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="widget fill-challenge" id="fill-challenge">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        تخيّل أن لديك شريطاً لبطاقات أسعار ثابت العرض. تحتاج للعثور على القيمة
+                        التي تسمح لكل بطاقة بالبقاء في نفس السطر مع المحافظة على خيارات عرض
+                        وارتفاع مخصّصة. هذا التحدي يجهّزك لفهم لماذا inline-block كان الحل
+                        قبل ظهور Flexbox.
+                    </p>
+                </div>
+                <div class="widget-header">
+                    <h3>النموذج (ب): تحدي التعبئة</h3>
+                    <p>غيّر display لكل span لتجعل العناصر الخمسة تصطف في سطر واحد داخل الحاوية ذات العرض الثابت.</p>
+                </div>
+                <div class="fill-preview">
+                    <div class="fill-container" aria-label="حاوية بعرض 500px">
+                        <span data-span="1" data-display="block">1</span>
+                        <span data-span="2" data-display="block">2</span>
+                        <span data-span="3" data-display="block">3</span>
+                        <span data-span="4" data-display="block">4</span>
+                        <span data-span="5" data-display="block">5</span>
+                    </div>
+                    <div class="fill-controls">
+                        <label>العنصر 1
+                            <select data-span-control="1">
+                                <option value="block" selected>block</option>
+                                <option value="inline">inline</option>
+                                <option value="inline-block">inline-block</option>
+                            </select>
+                        </label>
+                        <label>العنصر 2
+                            <select data-span-control="2">
+                                <option value="block" selected>block</option>
+                                <option value="inline">inline</option>
+                                <option value="inline-block">inline-block</option>
+                            </select>
+                        </label>
+                        <label>العنصر 3
+                            <select data-span-control="3">
+                                <option value="block" selected>block</option>
+                                <option value="inline">inline</option>
+                                <option value="inline-block">inline-block</option>
+                            </select>
+                        </label>
+                        <label>العنصر 4
+                            <select data-span-control="4">
+                                <option value="block" selected>block</option>
+                                <option value="inline">inline</option>
+                                <option value="inline-block">inline-block</option>
+                            </select>
+                        </label>
+                        <label>العنصر 5
+                            <select data-span-control="5">
+                                <option value="block" selected>block</option>
+                                <option value="inline">inline</option>
+                                <option value="inline-block">inline-block</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <p class="feedback" id="fill-feedback">نصيحة: inline-block هو الحل الوسط الذي يسمح بالتجاور والأبعاد معاً.</p>
+                <p class="feedback success" id="fill-success" hidden>أحسنت! inline-block يجمع بين بقاء العنصر في نفس السطر وامتلاك عرض وارتفاع خاصين.</p>
+            </div>
+        </section>
+
+        <section class="section float-unit" id="float">
+            <h2>الوحدة الثانية: float - الطريقة الكلاسيكية للمجاورة</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                إعادة اكتشاف أساسيات الطفو لفهم المشاريع القديمة وتحليل الأسباب التي جعلت
+                clearfix وتقنيات احتواء العناصر الطافية مهارة لا تزال مطلوبة عند صيانة
+                واجهات تاريخية أو نظم تصميم تراثية.
+            </div>
+            <p>
+                انقل الصورة كما لو كنت تحرر مقالاً في مجلة، وشاهد كيف يلتف النص وكيف تحتاج
+                الحاوية إلى clearfix لتحتضن العناصر الطافية.
+            </p>
+            <div class="widget float-editor">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        فكر في مدونة مع صورة مرافقة. عندما تُخرج الصورة من التدفق باستخدام
+                        float سيتوجب عليك معالجة انهيار الحاوية كي لا تختفي الخلفية أو الحدود.
+                        جرّب حالات الطفو المختلفة ثم عالج الانهيار لتفهم دورة حياة المشكلة.
+                    </p>
+                </div>
+                <div class="button-row">
+                    <button class="btn secondary" type="button" data-float="left">اجعل الصورة تطفو لليسار</button>
+                    <button class="btn secondary" type="button" data-float="right">اجعل الصورة تطفو لليمين</button>
+                    <button class="btn secondary" type="button" data-float="none">إلغاء الطفو</button>
+                    <button class="btn ghost" type="button" id="toggle-clearfix">أصلح انهيار الحاوية</button>
+                </div>
+                <div class="float-stage">
+                    <div class="float-article" id="float-article" data-float="none">
+                        <img src="float-demo.svg" alt="صورة بطاقات بسيطة لتمرين الطفو" width="200" height="160" />
+                        <p>
+                            تخيّل أنك تكتب ملخصاً عن LinkedIn. بمجرد تطبيق float سيبدأ النص بالالتفاف
+                            حول الصورة، غير أن الحاوية ذات الخلفية الملونة ستنهار إذا لم تضف clearfix،
+                            لأن العناصر الطافية تُسحب خارج التدفق الطبيعي.
+                        </p>
+                    </div>
+                </div>
+                <p id="float-status">الصورة حالياً مندمجة مع النص داخل التدفق الطبيعي.</p>
+                <p id="clearfix-status">الحاوية بدون clearfix، لاحظ كيف لا تمتد لتغطي الصورة عند الطفو.</p>
+            </div>
+        </section>
+
+        <section class="section overflow-unit" id="overflow">
+            <h2>الوحدة الثالثة: overflow - السيطرة على المحتوى الفائض</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                تحديد متى يجب السماح للمحتوى بالتخطي ومتى ينبغي قصه أو إضافة أشرطة تمرير،
+                لأن أي واجهة حقيقية تتعامل مع نصوص أو صور أطول من الصندوق المصمم لها.
+            </div>
+            <p>الصندوق السحري يوضح الفرق بين visible و hidden و scroll و auto فوراً.</p>
+            <div class="widget overflow-widget">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        تخيل صفحة محادثة مكدسة بالرسائل أو بطاقة إشعار طويلة بداخل لوحة جانبية.
+                        إذا تركت overflow على الوضع الافتراضي visible، فستبدأ النصوص والصور في التسرب
+                        خارج الحدود وكأنها لا تعترف بالإطار. إذا اخترت hidden، ستختفي تلك الزيادة بلا سابق
+                        إنذار وقد لا يلاحظ المستخدم أن هناك محتوى مفقوداً. أما scroll فيضيف أشرطة تمرير
+                        حتى لو لم يكن هناك فائض بعد، بينما auto ينتظر حتى يمتلئ الصندوق فعلاً. فهم هذا
+                        السلوك يتيح لك اتخاذ قرار مناسب لكل سيناريو تصميمي.
+                    </p>
+                </div>
+                <div class="overflow-layout">
+                    <div class="overflow-controls">
+                        <div class="button-row">
+                            <button type="button" data-overflow="visible">visible</button>
+                            <button type="button" data-overflow="hidden">hidden</button>
+                            <button type="button" data-overflow="scroll">scroll</button>
+                            <button type="button" data-overflow="auto">auto</button>
+                        </div>
+                        <ul class="overflow-notes">
+                            <li><strong>visible:</strong> المحتوى لا يعترف بالحدود ويظهر بالكامل.</li>
+                            <li><strong>hidden:</strong> كل ما يتجاوز الصندوق يُقص فوراً.</li>
+                            <li><strong>scroll:</strong> أشرطة تمرير ثابتة حتى لو لم يوجد فائض.</li>
+                            <li><strong>auto:</strong> أذكى اختيار؛ لا تظهر الأشرطة إلا عند الحاجة.</li>
+                        </ul>
+                    </div>
+                    <div class="overflow-preview">
+                        <div class="magic-box" id="magic-box" data-overflow="visible">
+                            <div class="overflow-content">
+                                <p>
+                                    هذا الصندوق يعرض مقتطفاً من مقالة تدريبية يتجاوز عمداً الحدود المرسومة.
+                                    عندما تبدأ الكلمات بالتدفق بعد السطر الثالث، ستلاحظ كيف يخرج النص عن
+                                    المستطيل إن لم يتم ضبط overflow. أضف إلى ذلك أن بعض الأسطر تضيف جملة
+                                    إضافية لإبراز أهمية القص أو إضافة أشرطة التمرير. استمر في قراءة هذا
+                                    النص الطويل لتكتشف كيف تتغير التجربة وفق الاختيار الذي تحدده من القائمة.
+                                </p>
+                            </div>
+                        </div>
+                        <p id="overflow-tip">القيمة الافتراضية visible تسمح للمحتوى بالتمدد خارج الصندوق.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section position-unit" id="position">
+            <h2>الوحدة الرابعة: position و z-index - التحكم المطلق</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                اكتساب القدرة على بناء العناصر العائمة، القوائم المنسدلة، والشرائح المعلقة
+                من خلال فهم العلاقة بين position وخصائص الإزاحة وطبقات z-index، ثم حل مشاكل
+                التراص والرؤية التي تواجهها في صفحات حقيقية.
+            </div>
+            <p>اختبر كل قيمة من قيم position، عدّل الإزاحات، ثم نافس على الصدارة في طبقات z-index.</p>
+            <div class="widget position-playground" id="position-playground">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        تخيّل نافذة إشعار يجب أن تبقى داخل مرجعها في بعض الأحيان، وفي حالات أخرى
+                        ترتبط بالنافذة ككل. قبل اللعب بالمحاكاة، اسأل نفسك متى نحتاج relative أو absolute أو fixed،
+                        وما معنى الظل الذي يوضح المساحة المحجوزة عند relative.
+                    </p>
+                </div>
+                <div class="widget-header">
+                    <h3>النموذج (أ): ملعب التموضع</h3>
+                    <p>الحاوية ذات الحدود المتقطعة هي المرجع (position: relative). العب مع الصندوقين.</p>
+                </div>
+                <div class="position-layout">
+                    <div class="position-grid">
+                        <div class="control-panel control-card">
+                            <div class="control-tabs">
+                                <button type="button" data-box-select="primary" class="active">الصندوق الأزرق</button>
+                                <button type="button" data-box-select="secondary">الصندوق البرتقالي</button>
+                            </div>
+                            <form class="position-controls unified-controls" id="box-controls">
+                                <fieldset>
+                                    <legend>إعدادات التموضع</legend>
+                                    <label><input type="radio" name="box-position" value="static" checked /> static</label>
+                                    <label><input type="radio" name="box-position" value="relative" /> relative</label>
+                                    <label><input type="radio" name="box-position" value="absolute" /> absolute</label>
+                                    <label><input type="radio" name="box-position" value="fixed" /> fixed</label>
+                                </fieldset>
+                                <div class="offset-sliders">
+                                    <label>
+                                        <span>top</span>
+                                        <input type="range" id="offset-top" data-offset="top" value="0" min="-200" max="400" />
+                                        <span class="offset-output" data-output="top">0px</span>
+                                    </label>
+                                    <label>
+                                        <span>right</span>
+                                        <input type="range" id="offset-right" data-offset="right" value="0" min="-200" max="400" />
+                                        <span class="offset-output" data-output="right">0px</span>
+                                    </label>
+                                    <label>
+                                        <span>bottom</span>
+                                        <input type="range" id="offset-bottom" data-offset="bottom" value="0" min="-200" max="400" />
+                                        <span class="offset-output" data-output="bottom">0px</span>
+                                    </label>
+                                    <label>
+                                        <span>left</span>
+                                        <input type="range" id="offset-left" data-offset="left" value="0" min="-200" max="400" />
+                                        <span class="offset-output" data-output="left">0px</span>
+                                    </label>
+                                </div>
+                                <div class="direction-toggle">
+                                    <p>اتجاه الإزاحة الأفقية:</p>
+                                    <label>
+                                        <input type="radio" name="horizontal-anchor" value="right" checked />
+                                        من اليمين (الوضع المفضل للواجهات العربية)
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="horizontal-anchor" value="left" />
+                                        من اليسار
+                                    </label>
+                                </div>
+                                <div class="orientation-toggle">
+                                    <p>المحور العمودي:</p>
+                                    <label>
+                                        <input type="radio" name="vertical-anchor" value="top" checked />
+                                        من الأعلى
+                                    </label>
+                                    <label>
+                                        <input type="radio" name="vertical-anchor" value="bottom" />
+                                        من الأسفل
+                                    </label>
+                                </div>
+                                <div class="preset-grid">
+                                    <button type="button" data-offset-preset="center">منتصف المرجع</button>
+                                    <button type="button" data-offset-preset="top-right">العلوي الأيمن</button>
+                                    <button type="button" data-offset-preset="bottom-left">السفلي الأيسر</button>
+                                    <button type="button" data-offset-preset="floating">شريحة عصرية</button>
+                                    <button type="button" id="reset-offsets">إعادة الضبط</button>
+                                </div>
+                                <div class="z-grid">
+                                    <label>z-index
+                                        <input type="number" id="box-z" value="5" min="-5" max="999" />
+                                    </label>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="stage-wrapper control-card">
+                            <div class="position-stage" id="position-stage">
+                                <div class="position-shadow" id="position-shadow" aria-hidden="true">مكانه الأصلي</div>
+                                <div class="position-box primary" id="primary-box">الصندوق المتحرك</div>
+                                <div class="position-box secondary" id="secondary-box">الصندوق الثاني</div>
+                            </div>
+                            <p class="drag-hint">
+                                يدعم الملعب الواجهات العربية: الإزاحة تبدأ من اليمين افتراضياً ويمكنك تغيير كل محور من لوحة التحكم،
+                                كما يمكنك سحب الصندوقين داخل الحلبة لتعيين الموضع بسرعة.
+                            </p>
+                        </div>
+                    </div>
+                <p id="position-status">الوضع الحالي: static. العنصر جزء من التدفق ولا يستجيب للإزاحات.</p>
+                <p id="zindex-status">جرّب تغيير z-index لرؤية أي صندوق يتصدر الطبقة.</p>
+            </div>
+
+            <div class="widget dropdown-widget" id="dropdown-builder">
+                <div class="widget-brief">
+                    <h4>قبل التجربة</h4>
+                    <p>
+                        كل قائمة منسدلة احترافية تحتاج لأب relative لتحديد نقطة الانطلاق، وsub-menu
+                        absolute لتطفو فوق بقية التصميم. راقب ما يحدث عندما تلغي أياً منهما وستفهم
+                        سبب اختفاء القوائم في مشاريع عديدة.
+                    </p>
+                </div>
+                <div class="widget-header">
+                    <h3>النموذج (ب): بناء القائمة المنسدلة</h3>
+                    <p>اتبع الخطوتين: relative للأب، absolute للابن. التفاعل مع :hover جاهز بانتظارك.</p>
+                </div>
+                <div class="dropdown-controls">
+                    <label><input type="checkbox" id="parent-relative" checked /> أعطِ عنصر "المنتجات" قيمة position: relative</label>
+                    <label><input type="checkbox" id="child-absolute" checked /> أعطِ القائمة الفرعية position: absolute</label>
+                </div>
+                <ul class="dropdown-demo" data-parent-rel="true" data-child-abs="true">
+                    <li>الرئيسية</li>
+                    <li class="dropdown-anchor">المنتجات
+                        <ul>
+                            <li>قوالب</li>
+                            <li>مكتبة مكونات</li>
+                            <li>لوحة تحكم</li>
+                        </ul>
+                    </li>
+                    <li>التواصل</li>
+                </ul>
+                <p id="dropdown-status">كلا الخاصيتين مفعّلتان؛ القائمة الفرعية تظهر في المكان الصحيح.</p>
+            </div>
+        </section>
+
+        <section class="section selectors-unit" id="selectors">
+            <h2>الوحدة الخامسة: المحددات المتقدمة والأصناف الزائفة</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                تطوير دقة التصويب في CSS لتلوين العناصر بناءً على علاقتها، حالتها، أو ترتيبها
+                بين الأشقاء، مما يمهد لكتابة قواعد أقل وأذكى في المشاريع الكبيرة.
+            </div>
+            <div class="selectors-grid">
+                <article class="widget" id="selector-lab">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            ابدأ بقراءة هيكل DOM الصغير المعروض هنا، وحدد ذهنياً أي العناصر تريد استهدافها.
+                            تذكر أن combinators الأربعة الأساسية هي المفتاح للتقليل من الاعتماد على
+                            الأصناف في HTML الحقيقي.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>النموذج (أ): مختبر المحددات</h3>
+                        <p>اختر محدد CSS وسنhighlight العناصر المطابقة مباشرة.</p>
+                    </div>
+                    <div class="dom-sample" id="dom-sample">
+                        <div class="sample-block outer">
+                            <h2>عنوان رئيسي</h2>
+                            <p>هذه فقرة تأتي بعد العنوان مباشرة.</p>
+                            <div class="sample-block inner">
+                                <h3>عنوان داخلي</h3>
+                                <p>فقرة داخل div داخلي.</p>
+                                <p class="note">فقرة ثانية</p>
+                            </div>
+                            <p>فقرة أخيرة خارج div الداخلي.</p>
+                        </div>
+                    </div>
+                    <label for="selector-select">اختر محدداً جاهزاً:</label>
+                    <select id="selector-select" class="choice-select">
+                        <option value="">— اختر محدداً —</option>
+                        <option value="h2 + p">h2 + p (الفقرة التالية للعنوان)</option>
+                        <option value=".outer p">.outer p (جميع الفقرات داخل الحاوية الزرقاء)</option>
+                        <option value=".inner &gt; .note">.inner &gt; .note (الابن المباشر بعلامة note)</option>
+                        <option value=".inner p:first-child">.inner p:first-child</option>
+                        <option value="p:last-child">p:last-child</option>
+                    </select>
+                    <p id="selector-feedback">اختر محدداً من القائمة لتمييز العناصر المطابقة فوراً.</p>
+                    <ul class="challenges">
+                        <li>حدّد الفقرات التي تأتي مباشرة بعد h2.</li>
+                        <li>حدّد كل الفقرات داخل div الأزرق فقط.</li>
+                        <li>حدّد أول فقرة في .inner باستخدام :first-child.</li>
+                    </ul>
+                </article>
+
+                <article class="widget" id="button-designer">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            ضبط pseudo-classes يغير كيفية استجابة الأزرار لكل مرحلة في دورة التفاعل.
+                            قبل أن تكتب أي خاصية، فكّر في تجربة المستخدم التي تريدها عند hover أو active
+                            أو عند تعطيل الزر، ثم ترجمها إلى CSS هنا.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>النموذج (ب): مصمم الأزرار التفاعلي</h3>
+                        <p>اختر خصائص CSS جاهزة لكل حالة زائفة ولاحظ التغيير فوراً.</p>
+                    </div>
+                    <div class="button-demo">
+                        <button class="pseudo-button" id="pseudo-button">زر تفاعلي</button>
+                        <label class="toggle-inline"><input type="checkbox" id="toggle-disabled" /> تفعيل :disabled</label>
+                        <a href="#" class="pseudo-link" id="pseudo-link">رابط للاختبار (:visited)</a>
+                    </div>
+                <div class="pseudo-fields">
+                    <label>:hover
+                        <select data-pseudo="hover" data-target="button" class="choice-select">
+                            <option value="">بدون تغيير</option>
+                            <option value="background-color: #ff7f11; color: #111;">خلفية دافئة</option>
+                            <option value="transform: translateY(-2px);">رفع طفيف</option>
+                            <option value="box-shadow: 0 15px 25px rgba(0,0,0,0.25);">ظل واضح</option>
+                        </select>
+                    </label>
+                    <label>:active
+                        <select data-pseudo="active" data-target="button" class="choice-select">
+                            <option value="">بدون تغيير</option>
+                            <option value="transform: scale(0.95);">تقليص أثناء النقر</option>
+                            <option value="background-color: #d97706;">لون أغمق</option>
+                            <option value="filter: brightness(0.85);">تقليل الإضاءة</option>
+                        </select>
+                    </label>
+                    <label>:focus
+                        <select data-pseudo="focus" data-target="button" class="choice-select">
+                            <option value="">بدون تغيير</option>
+                            <option value="box-shadow: 0 0 0 3px rgba(255,127,17,0.35);">حلقة تركيز</option>
+                            <option value="outline: 3px solid #ff7f11;">حد خارجي</option>
+                            <option value="transform: translateY(-1px);">رفع بسيط</option>
+                        </select>
+                    </label>
+                    <label>:disabled
+                        <select data-pseudo="disabled" data-target="button" class="choice-select">
+                            <option value="">بدون تغيير</option>
+                            <option value="background: #a1a1aa; color: #fff;">رمادي باهت</option>
+                            <option value="opacity: 0.6;">شفافية منخفضة</option>
+                            <option value="cursor: not-allowed;">تغيير المؤشر</option>
+                        </select>
+                    </label>
+                    <label>:visited (للرابط)
+                        <select data-pseudo="visited" data-target="link" class="choice-select">
+                            <option value="">لون الرابط الافتراضي</option>
+                            <option value="color: #9333ea;">بنفسجي</option>
+                            <option value="color: #0ea5e9;">أزرق فاتح</option>
+                            <option value="color: #dc2626;">أحمر دافئ</option>
+                        </select>
+                    </label>
+                </div>
+                </article>
+
+                <article class="widget" id="zebra-challenge">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            فكر في جدول بيانات بدون أصناف مخصصة. الهدف أن تستخرج نمطاً اعتماداً على ترتيب الصفوف.
+                            تذكّر أن :nth-child(odd/even) هي أقصر طريق لإضافة إيقاع بصري دون تعديل HTML.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>النموذج (ج): لغز الجداول المخططة</h3>
+                        <p>اختر محدداً يعتمد على :nth-child للحصول على نمط الحمار الوحشي.</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المهمة</th>
+                                <th>المسؤول</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>بناء الـ nav</td>
+                                <td>مها</td>
+                                <td>منجز</td>
+                            </tr>
+                            <tr>
+                                <td>تحدي float</td>
+                                <td>خالد</td>
+                                <td>قيد العمل</td>
+                            </tr>
+                            <tr>
+                                <td>مصمم الأزرار</td>
+                                <td>ليان</td>
+                                <td>جاري المراجعة</td>
+                            </tr>
+                            <tr>
+                                <td>العدّادات</td>
+                                <td>سارة</td>
+                                <td>جاهز للعرض</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <label for="zebra-selector">اختر المحدد الخاص بنمط الحمار الوحشي:</label>
+                    <select id="zebra-selector" class="choice-select">
+                        <option value="">— اختر المحدد —</option>
+                        <option value="tr:nth-child(even)">tr:nth-child(even)</option>
+                        <option value="tr:nth-child(odd)">tr:nth-child(odd)</option>
+                        <option value="tr:nth-child(2n)">tr:nth-child(2n)</option>
+                        <option value="tr:nth-child(2n+1)">tr:nth-child(2n+1)</option>
+                    </select>
+                    <p class="hint">اختر أحد المحددات أعلاه وشاهد الصفوف تتبدل ألوانها فوراً.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section pseudo-unit" id="pseudo">
+            <h2>الوحدة السادسة: العناصر الزائفة (::before &amp; ::after)</h2>
+            <div class="section-brief">
+                <strong>الهدف التدريبي:</strong>
+                استخدام قوة CSS لإضافة محتوى ذكي (أيقونات، أرقام، تلميحات) دون تحرير HTML،
+                مما يجعل تصميم الواجهات قابلاً للتوسع مع الحفاظ على الفصل بين المحتوى والشكل.
+            </div>
+            <p>أضف ديكوراً، قم بالترقيم، أو أنشئ أداة tooltip كاملة دون تعديل HTML.</p>
+            <div class="pseudo-grid">
+                <article class="widget" id="decor-widget">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            تخيّل قائمة مهام تحتاج إلى مؤشرات بصرية. العناصر الزائفة هي طبقة ديكور كاملة
+                            يمكنك تبديلها وقتما تشاء. أكتب خصائص ::before و ::after هنا وشاهد كيف تتغير
+                            التجربة دون لمس بنية القائمة.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>الديكور السحري</h3>
+                        <p>اختر قواعد جاهزة لـ li::before و li::after ثم شاهد النتيجة.</p>
+                    </div>
+                    <ul class="decor-list" id="decor-list">
+                        <li>مهمة تحليل LinkedIn</li>
+                        <li>تمرين float</li>
+                        <li>تصميم القائمة المنسدلة</li>
+                    </ul>
+                    <div class="pseudo-areas">
+                        <label>li::before
+                            <select id="before-input" class="choice-select">
+                                <option value="content: '•'; color: #ff7f11; margin-inline-start: 0.5rem;">نقطة برتقالية</option>
+                                <option value="content: '✔'; color: #22c55e; font-weight: 700; margin-inline-start: 0.4rem;">علامة صح</option>
+                                <option value="content: ''; width: 6px; height: 6px; background: #0ea5e9; border-radius: 50%; margin-inline-start: 0.5rem;">نقطة دائرية</option>
+                                <option value="content: '—'; color: #475569; margin-inline-start: 0.5rem;">شرطة زخرفية</option>
+                            </select>
+                        </label>
+                        <label>li::after
+                            <select id="after-input" class="choice-select">
+                                <option value="content: ''; width: 8px; height: 8px; background: #3a506b; border-radius: 50%;">دائرة زرقاء</option>
+                                <option value="content: '…'; color: #6366f1; margin-inline-end: 0.5rem;">نقاط متتابعة</option>
+                                <option value="content: '↗'; color: #ef4444; margin-inline-end: 0.25rem;">سهم مائل</option>
+                                <option value="content: ''; border-inline-start: 4px solid #94a3b8; margin-inline-start: 0.5rem;">خط رأسي خفيف</option>
+                            </select>
+                        </label>
+                    </div>
+                </article>
+
+                <article class="widget" id="counter-widget">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            العدادات تمنحك ترقيم العناوين أو القوائم بشكل تلقائي. حدد أين ستعيد ضبط العداد
+                            وكيف ستزيده مع كل عنصر لتنتج توثيقاً منظماً دون كتابة الأرقام يدوياً.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>العدادات مع ::before</h3>
+                        <p>استخدم counter-reset و counter-increment لتوليد أرقام تلقائية للعناوين.</p>
+                    </div>
+                    <div class="counter-demo" id="counter-demo">
+                        <h2>مقدمة التخطيط</h2>
+                        <h2>تجربة float</h2>
+                        <h2>تفعيل position</h2>
+                    </div>
+                    <label for="counter-input">اختر كيفية تنسيق h2::before:</label>
+                    <select id="counter-input" class="choice-select">
+                        <option value="content: counter(lesson) '. '; counter-increment: lesson; color: #ff7f11; margin-inline-start: 0.5rem;">أرقام برتقالية</option>
+                        <option value="content: '[' counter(lesson) '] '; counter-increment: lesson; color: #2563eb; font-weight: 700;">أرقام بين قوسين</option>
+                        <option value="content: 'درس ' counter(lesson) ': '; counter-increment: lesson; color: #0f172a;">نصوص كاملة</option>
+                        <option value="content: counter(lesson, upper-roman) '. '; counter-increment: lesson; color: #9333ea;">أرقام رومانية</option>
+                    </select>
+                </article>
+
+                <article class="widget" id="tooltip-widget">
+                    <div class="widget-brief">
+                        <h4>قبل التجربة</h4>
+                        <p>
+                            التلميحات تعتمد غالباً على بيانات داخل data attributes. ستتعلم كيف تجعل ::after
+                            تقرأ تلك البيانات وتعرضها عند التحويم، ما يغنيك عن JavaScript في السيناريوهات البسيطة.
+                        </p>
+                    </div>
+                    <div class="widget-header">
+                        <h3>تلميحات ::after</h3>
+                        <p>اجعل أي عنصر يقرأ data-tooltip ويعرضه عند التحويم.</p>
+                    </div>
+                    <div class="tooltip-demo" id="tooltip-demo">
+                        <button data-tooltip="اضغط بعد أن تكمل القراءة">مرر الفأرة هنا</button>
+                    </div>
+                    <label for="tooltip-input">اختر قاعدة [data-tooltip]::after:</label>
+                    <select id="tooltip-input" class="choice-select">
+                        <option value="content: attr(data-tooltip); position: absolute; top: -40px; background: #111827; color: #fff; padding: 0.35rem 0.75rem; border-radius: 999px; opacity: 0; transform: translateY(10px); transition: 0.2s;">فقاعة داكنة</option>
+                        <option value="content: attr(data-tooltip); position: absolute; top: -55px; background: #fff; color: #111; border: 1px solid #cbd5f5; padding: 0.4rem 0.8rem; border-radius: 12px; opacity: 0; transform: scale(0.9); transition: 0.2s;">بطاقة فاتحة</option>
+                        <option value="content: attr(data-tooltip); position: absolute; top: -45px; background: #0ea5e9; color: #fff; padding: 0.3rem 0.7rem; border-radius: 8px; opacity: 0; transform: translateY(8px); transition: 0.2s;">شريط أزرق</option>
+                        <option value="content: attr(data-tooltip); position: absolute; top: -40px; background: #dc2626; color: #fff; padding: 0.25rem 0.6rem; border-radius: 4px; opacity: 0; transform: translateY(10px); transition: 0.2s;">تنبيه أحمر</option>
+                    </select>
+                    <p class="hint">نضيف حالة :hover تلقائياً لتظهر التلميحات، لذا يكفي اختيار النمط المناسب.</p>
+                </article>
+            </div>
+        </section> -->
+
+        <section class="section lesson-section" id="flexbox-section">
+            <h2>١. Flexbox (صندوق العرض المرن)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> Flexbox هو الأداة المثالية لتوزيع العناصر في <strong>بعد واحد</strong> (صف أفقي أو عمود رأسي). لتفعيله، نطبق الخاصية <code>display: flex;</code> على العنصر الأب (الحاوية).</p>
+                <p><strong>المفاهيم الأساسية:</strong> <code>flex-direction</code> (لتحديد الاتجاه) ، <code>justify-content</code> (للتحكم في المحاذاة على المحور الرئيسي) ، <code>align-items</code> (للتحكم في المحاذاة على المحور المعاكس).</p>
+            </div>
+            
+            <div class="interactive-area flex-demo">
+                <h3>التطبيق العملي: التحكم في المحاذاة</h3>
+                
+                <div class="controls">
+                    <label>flex-direction:</label>
+                    <button onclick="applyFlex('flex-direction', 'row')">row</button>
+                    <button onclick="applyFlex('flex-direction', 'column')">column</button>
+                    <br>
+                    <label>justify-content:</label>
+                    <button onclick="applyFlex('justify-content', 'flex-start')">flex-start</button>
+                    <button onclick="applyFlex('justify-content', 'center')">center</button>
+                    <button onclick="applyFlex('justify-content', 'space-around')">space-around</button>
+                    <button onclick="applyFlex('justify-content', 'space-between')">space-between</button>
+                    <br>
+                    <label>align-items:</label>
+                    <button onclick="applyFlex('align-items', 'stretch')">stretch</button>
+                    <button onclick="applyFlex('align-items', 'center')">center</button>
+                    <button onclick="applyFlex('align-items', 'flex-end')">flex-end</button>
+                </div>
+                
+                <div id="flexContainer" class="flex-container">
+                    <div class="flex-item">Item 1</div>
+                    <div class="flex-item">Item 2</div>
+                    <div class="flex-item">Item 3</div>
+                </div>
+
+                <p class="code-snippet">الكود المطبق حاليًا: <code>display: flex;</code> & <code><span id="flexPropsCode">flex-direction: row; justify-content: flex-start; align-items: stretch;</span></code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="grid-section">
+            <h2>٢. Grid (The Grid) - التخطيط ثنائي الأبعاد</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> Grid هي الأداة الأقوى لبناء تخطيطات في <strong>بعدين</strong> (صفوف وأعمدة). نطبق <code>display: grid;</code> على الحاوية.</p>
+                <p><strong>المفاهيم الأساسية:</strong> <code>grid-template-columns</code> للتحكم في الأعمدة و <code>gap</code> (أو <code>grid-gap</code>) للتحكم في المسافات بين العناصر.</p>
+                <p>في التطبيق العملي أدناه، نتحكم في أمرين: **عرض البطاقة الأدنى** (للاستجابة) و **المسافة بين البطاقات** (gap).</p>
+            </div>
+            
+            <div class="interactive-area grid-demo">
+                <h3>التطبيق العملي: التحكم في الاستجابة (Responsive) والمسافات (Gap)</h3>
+                <div class="controls">
+                    <label for="minWidth">Min Card Width (px):</label>
+                    <input type="range" id="minWidth" min="100" max="400" value="250" step="10" oninput="applyGridControl()">
+                    <span id="widthValue">250px</span>
+
+                    <label for="gridGap">Grid Gap (px):</label>
+                    <input type="range" id="gridGap" min="0" max="50" value="20" step="5" oninput="applyGridControl()">
+                    <span id="gapValue">20px</span>
+                    
+                    <p><strong>Note:</strong> Resize your browser window to see how the number of columns changes (Responsive).</p>
+                </div>
+                
+                <p class="code-snippet">Applied CSS: <code>display: grid; grid-template-columns: repeat(auto-fit, minmax(<span id="cssValueMinMax">250px</span>, 1fr)); gap: <span id="cssValueGap">20px</span>;</code></p>
+
+                <div id="gridContainer" class="grid-container">
+                    <div class="grid-item">Card 1</div>
+                    <div class="grid-item">Card 2</div>
+                    <div class="grid-item">Card 3</div>
+                    <div class="grid-item">Card 4</div>
+                    <div class="grid-item">Card 5</div>
+                    <div class="grid-item">Card 6</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="media-queries-section">
+            <h2>٣. Media Queries (الاستعلامات الإعلامية)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> Media Queries هي **القاعدة الذهبية للتصميم المتجاوب**. تسمح لنا بتطبيق قواعد CSS مختلفة بناءً على خصائص الجهاز (مثل عرض الشاشة).</p>
+                <p><strong>المفاهيم الأساسية:</strong> <code>@media</code>, <code>min-width</code>, <code>max-width</code>, و **نقاط التحول (Breakpoints)**.</p>
+                <p><strong>البنية:</strong> الأسلوب الموصى به هو **Mobile-First** (البدء من الأجهزة الصغيرة ثم التوسع). هذا هو سر "نقاط التحول" التي تلاحظها في مواقع مثل يوتيوب.</p>
+                <pre><code>
+                /* Default styles for phones (Mobile-First) */
+                .container { width: 90%; } 
+
+                /* Styles applied on screens larger than 768px */
+                @media (min-width: 768px) {
+                .container { width: 80%; }
+                }
+                </code></pre>
+            </div>
+            
+            <div class="interactive-area media-query-demo">
+                <h3>التطبيق العملي: تغيير التخطيط عبر حجم الشاشة</h3>
+                <p><strong>ملحوظة:</strong> قم بتغيير حجم نافذة المتصفح لديك لترى كيف يتغير لون وتخطيط المربع أدناه عندما تصل الشاشة إلى نقاط التوقف المحددة (600 بكسل و1024 بكسل).</p>
+                
+                <div id="mqContainer" class="mq-container">
+                    <div id="mqOutput" class="mq-output">
+                        عرض الشاشة الحالي: <span id="currentWidth">...</span>
+                    </div>
+                    <div class="mq-item">المحتوى 1</div>
+                    <div class="mq-item">المحتوى 2</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="variables-section">
+            <h2>٤. CSS Variables (متغيرات CSS)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> المتغيرات تسمح لنا بتعريف قيم يمكن إعادة استخدامها في جميع أنحاء ملف CSS. هذا يجعل التصميم **قابلاً للصيانة** ويسهل التبديل بين الثيمات (مثل الوضع المظلم).</p>
+                <p><strong>المفاهيم الأساسية:</strong> يتم تعريفها عادةً في <code>:root</code> (مثل <code>--primary-color: #3498db;</code> )، وتُستخدم عبر الدالة <code>var(--variable-name)</code> (مثل <code>color: var(--primary-color);</code> ).</p>
+                <p><strong>التطبيق:</strong> كل لون في الصندوق أدناه يتم التحكم به بمتغير واحد. جرب التبديل بين الأوضاع!</p>
+            </div>
+            
+            <div class="interactive-area variables-demo">
+                <h3>التطبيق العملي: وضع البطل الخارق (Superpower Mode)</h3>
+                
+                <div class="controls">
+                    <button onclick="setTheme('light')">Light Theme 💡</button>
+                    <button onclick="setTheme('dark')">Dark Theme 🌙</button>
+                    <button onclick="setTheme('power')">Superpower Mode 💥</button>
+                </div>
+                
+                <div id="themeBox" class="theme-box">
+                    <h4 class="theme-text">عنوان مهم</h4>
+                    <p class="theme-text">هذا النص يتم التحكم به بواسطة متغير لون النص الرئيسي.</p>
+                    <button class="theme-button">اضغط هنا</button>
+                </div>
+                
+                <p class="code-snippet">المتغيرات المستخدمة: <code>--theme-bg-color</code>, <code>--theme-text-color</code>, <code>--theme-accent-color</code>. تم التغيير عبر جافاسكريبت.</p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="shadows-section">
+            <h2>٨. Shadows (الظلال) - العمق والتأثيرات البصرية</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> خاصية الظلال تسمح بإضافة عمق وإبراز للعناصر والنصوص، مما يقلد تأثير الإضاءة في العالم الحقيقي.</p>
+                <ul>
+                    <li>**Box-shadow:** لإضافة ظل حول الصندوق أو العنصر. تأخذ قيمًا للإزاحة الأفقية والعمودية، التمويه، الانتشار، واللون.</li>
+                    <li>**Text-shadow:** لإضافة ظل للنص، مما يحسن القراءة أو يضيف تأثيرًا زخرفيًا.</li>
+                </ul>
+                <p><strong>المفاهيم الأساسية:</strong> <code>box-shadow: X Y blur spread color;</code> و <code>text-shadow: X Y blur color;</code>.</p>
+            </div>
+            
+            <div class="interactive-area shadows-demo">
+                <h3>التطبيق العملي: التحكم في الظل (Box & Text Shadow)</h3>
+                
+                <div class="controls">
+                    <h4>عناصر التحكم في ظل الصندوق</h4>
+                    <label for="offsetX">Offset X (أفقي - px):</label>
+                    <input type="range" id="offsetX" min="-20" max="20" value="5" step="1" oninput="applyShadowControl()">
+                    <span id="offsetXValue">5px</span>
+                    <br>
+                    <label for="offsetY">Offset Y (عمودي - px):</label>
+                    <input type="range" id="offsetY" min="-20" max="20" value="10" step="1" oninput="applyShadowControl()">
+                    <span id="offsetYValue">10px</span>
+                    <br>
+                    <label for="blurRadius">Blur Radius (التمويه - px):</label>
+                    <input type="range" id="blurRadius" min="0" max="30" value="15" step="1" oninput="applyShadowControl()">
+                    <span id="blurValueShadow">15px</span>
+                    <br>
+                    <label for="shadowColor">Shadow Color:</label>
+                    <input type="color" id="shadowColor" value="#555555" oninput="applyShadowControl()">
+                </div>
+                
+                <div id="shadowBox" class="shadow-box">
+                    <h4 id="shadowText">ظل المربع والنص</h4>
+                    <p>أنا عنصر يشبه الزر.</p>
+                </div>
+                
+                <p class="code-snippet">تطبيق ظل الصندوق: <code><span id="boxShadowCode">5px 10px 15px #555555</span>;</code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="gradients-section">
+            <h2>٧. Gradients (التدرجات اللونية)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> التدرجات اللونية تسمح بملء خلفية عنصر بانتقال سلس بين لونين أو أكثر. يتم تطبيقها عبر خاصية <code>background-image</code> باستخدام دوال CSS مثل <code>linear-gradient()</code> و <code>radial-gradient()</code>.</p>
+                <p><strong>المفاهيم الأساسية:</strong> <code>linear-gradient(direction, color-stop...)</code> (تدرج خطي) و <code>radial-gradient(shape, color-stop...)</code> (تدرج دائري).</p>
+                <p><strong>التطبيق:</strong> جرب تغيير نوع التدرج واتجاهه وتركيز الألوان لترى التأثيرات البصرية الرائعة.</p>
+            </div>
+            
+            <div class="interactive-area gradients-demo">
+                <h3>التطبيق العملي: إنشاء وتخصيص التدرجات</h3>
+                
+                <div class="controls">
+                    <label for="gradType">نوع التدرج:</label>
+                    <select id="gradType" onchange="applyGradientControl()">
+                        <option value="linear">linear-gradient</option>
+                        <option value="radial">radial-gradient</option>
+                    </select>
+
+                    <label for="gradDirection">الاتجاه/الشكل:</label>
+                    <select id="gradDirection" onchange="applyGradientControl()">
+                        <option value="to right">to right (خطي)</option>
+                        <option value="45deg">45deg (زاوي)</option>
+                        <option value="circle">circle (دائري)</option>
+                        <option value="ellipse">ellipse (بيضاوي)</option>
+                    </select>
+                    
+                    <label for="color1">اللون 1 :</label>
+                    <input type="color" id="color1" value="#008cba" oninput="applyGradientControl()">
+                    
+                    <label for="color2">اللون 2 :</label>
+                    <input type="color" id="color2" value="#64b5f6" oninput="applyGradientControl()">
+                </div>
+                
+                <div id="gradientBox" class="gradient-box">
+                    معاينة التدرج
+                </div>
+                
+                <p class="code-snippet">تم تطبيق : <code>background-image: <span id="gradCode">linear-gradient(to right, #008cba, #64b5f6)</span>;</code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="transitions-section">
+            <h2>٥. Transforms & Transitions (التحويلات والانتقالات)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> خاصية <code>transform</code> تتيح لك تعديل المظهر الهندسي للعنصر. الدوال الرئيسية هي: <code>scale()</code> (للتكبير/التصغير)، <code>rotate()</code> (للتدوير)، <code>translate()</code> (للإزاحة/التحريك)، و <code>skew()</code> (للانحراف). </p>
+                <p><strong>Transition:</strong> هي ما يجعل جميع هذه التحويلات تحدث **بسلاسة** بدلاً من "القفز" المفاجئ.</p>
+            </div>
+            
+            <div class="interactive-area transitions-demo">
+                <h3>التطبيق العملي: التحكم الشامل في التحويل (Comprehensive Transform)</h3>
+                
+                <div class="controls">
+                    <label for="scaleFactor">Scale Factor (تكبير/تصغير):</label>
+                    <input type="range" id="scaleFactor" min="0.5" max="1.5" value="1.0" step="0.05" oninput="applyTransformControl()">
+                    <span id="scaleValue">1.0</span>
+                    <br>
+                    <label for="rotateAngle">Rotate Angle (تدوير - deg):</label>
+                    <input type="range" id="rotateAngle" min="0" max="180" value="0" step="5" oninput="applyTransformControl()">
+                    <span id="angleValue">0deg</span>
+                    <br>
+                    <label for="translateX">Translate X (إزاحة أفقية - px):</label>
+                    <input type="range" id="translateX" min="-50" max="50" value="0" step="5" oninput="applyTransformControl()">
+                    <span id="translateValue">0px</span>
+                    <br>
+                    <label for="skewAngle">Skew Angle (انحراف - deg):</label>
+                    <input type="range" id="skewAngle" min="-45" max="45" value="0" step="5" oninput="applyTransformControl()">
+                    <span id="skewValue">0deg</span>
+                </div>
+                
+                <div id="transformBox" class="transform-box">
+                    مرر فوقي
+                    <p>أستخدم جميع التحويلات</p>
+                </div>
+                
+                <p class="code-snippet">تم تطبيق CSS عند التمرير فوق: <code>transform: <span id="fullTransformCode">scale(1) rotate(0deg) translateX(0px) skewX(0deg)</span>;</code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="transitions-section">
+            <h2>٥. Transitions (الانتقالات) - التحكم الشامل</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> خاصية <code>transition</code> هي خاصية مختصرة تجمع أربعة خواص فرعية لتحديد كيفية انتقال قيمة خاصية CSS من حالة إلى أخرى بمرور الوقت.</p>
+                <ul>
+                    <li>**Property:** تحديد الخاصية التي سيتم تطبيق الانتقال عليها (مثل <code>all</code> أو <code>transform</code>).</li>
+                    <li>**Duration:** تحديد مدة الانتقال بالثواني.</li>
+                    <li>**Timing Function:** تحديد منحنى السرعة (كيف تبدأ الحركة وتتوقف).</li>
+                    <li>**Delay:** تحديد التأخير الزمني قبل أن يبدأ الانتقال.</li>
+                </ul>
+                <p><strong>التطبيق:</strong> سنستخدم <code>transform: scale(1.4)</code> و <code>background-color</code> كتأثيرات يتم التحكم في سلاسة انتقالها.</p>
+            </div>
+            
+            <div class="interactive-area transitions-demo">
+                <h3>التطبيق العملي: التحكم في الخواص الأربعة لـ Transition</h3>
+                
+                <div class="controls">
+                    <label for="transProperty">خاصية الانتقال:</label>
+                    <select id="transProperty" onchange="applyTransitionControl()">
+                        <option value="all">all</option>
+                        <option value="transform">transform</option>
+                        <option value="background-color">background-color</option>
+                        <option value="none">none</option>
+                    </select>
+                    <br>
+                    <label for="durationSeconds">المدة (بالثواني):</label>
+                    <input type="range" id="durationSeconds" min="0.1" max="2.5" value="0.5" step="0.1" oninput="applyTransitionControl()">
+                    <span id="durationValue">0.5s</span>
+                    <br>
+                    <label for="timingFunction">وظيفة التوقيت:</label>
+                    <select id="timingFunction" onchange="applyTransitionControl()">
+                        <option value="ease">ease</option>
+                        <option value="linear">linear</option>
+                        <option value="ease-in">ease-in</option>
+                        <option value="ease-out">ease-out</option>
+                        <option value="ease-in-out">ease-in-out</option>
+                    </select>
+                    <br>
+                    <label for="transitionDelay">التأخير (بالثواني):</label>
+                    <input type="range" id="transitionDelay" min="0.0" max="2.0" value="0.0" step="0.1" oninput="applyTransitionControl()">
+                    <span id="delayValue">0.0s</span>
+                </div>
+                
+                <div id="transitionBox" class="transition-box">
+                    Hover Over Me
+                </div>
+                
+                <p class="code-snippet">تم تطبيق : <code>transition-property: <span id="transPropertyCode">all</span>; 
+                    <br>transition-duration: <span id="transDurationCode">0.5s</span>;
+                    <br>transition-timing-function: <span id="timingFunctionCode">ease</span>;
+                    <br>transition-delay: <span id="delayCode">0.0s</span>;</code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="animations-section">
+            <h2>٦. Animations (@keyframes) - الرسوم المتحركة</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> تسمح لنا خاصية <code>animation</code> بإنشاء تسلسلات حركية معقدة عبر نقاط توقف محددة (<code>@keyframes</code>). هذه الحركة لا تحتاج لـ <code>:hover</code> لتبدأ، بل تبدأ تلقائياً عند تحميل الصفحة أو بتشغيلها عبر JavaScript.</p>
+                <p><strong>المفاهيم الأساسية:</strong> <code>@keyframes</code> (تحديد مراحل الحركة)، <code>animation-name</code> (اسم الحركة)، <code>animation-duration</code> (مدة الحركة)، <code>animation-iteration-count</code> (عدد مرات التكرار).</p>
+                <p><strong>التطبيق:</strong> سننشئ دوار تحميل (Spinner) يتحكم الطالب في مدته وتكراره.</p>
+            </div>
+            
+            <div class="interactive-area animation-demo">
+                <h3>التطبيق العملي: التحكم في دوار التحميل (Loading Spinner)</h3>
+                
+                <div class="controls">
+                    <label for="duration">Animation Duration (s):</label>
+                    <input type="range" id="animDuration" min="0.5" max="5" value="2" step="0.5" oninput="applyAnimationControl()">
+                    <span id="durationValueAnim">2s</span>
+                    
+                    <label for="count">Iteration Count (عدد التكرارات):</label>
+                    <select id="animCount" onchange="applyAnimationControl()">
+                        <option value="infinite">infinite</option>
+                        <option value="1">1</option>
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                    </select>
+                    
+                    <button onclick="restartAnimation()">إعادة تشغيل الرسوم المتحركة</button>
+                </div>
+                
+                <div id="animatedBox" class="animated-box"></div>
+                
+                <p class="code-snippet">تم تطبيق :    <code>animation: spin <span id="animDurationCode">2s</span> linear <span id="animCountCode">infinite</span>;</code></p>
+            </div>
+        </section>
+
+        <section class="section lesson-section" id="image-styling-section">
+            <h2>٧.تنسيق الصور - Object-fit & Filter</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong></p>
+                <ul>
+                    <li>**Object-fit:** تحدد كيفية ضبط محتوى عنصر مُستبدَل (مثل <code>&lt;img&gt;</code>) ليناسب حجم الحاوية المحددة (<code>width</code> و <code>height</code>). هي الحل الأمثل لتجنب **تشوه** الصور.</li>
+                    <li>**Filter:** تسمح بتطبيق مؤثرات بصرية شبيهة ببرامج تعديل الصور (مثل **grayscale** و **blur**) مباشرة عبر CSS.</li>
+                </ul>
+                <p><strong>المفاهيم الأساسية:</strong> <code>object-fit: cover</code>، <code>object-fit: contain</code>، و <code>filter: grayscale(%)</code>.</p>
+            </div>
+            
+            <div class="interactive-area image-styling-demo">
+                <h3>التطبيق العملي: التحكم في الاحتواء والمؤثرات</h3>
+                
+                <h4>أولاً: Object-fit (التحكم في الاحتواء)</h4>
+                <p>لاحظ كيف تتصرف الصورة داخل الصندوق ذو الأبعاد الثابتة (300px x 150px) عند تغيير خاصية الاحتواء:</p>
+                <div class="controls">
+                    <button onclick="applyObjectFit('fill')">object-fit: fill</button>
+                    <button onclick="applyObjectFit('contain')">object-fit: contain</button>
+                    <button onclick="applyObjectFit('cover')">object-fit: cover</button>
+                </div>
+                <div id="fitContainer" class="fit-container">
+                    <img id="fitableImage" src="images/img1.webp" alt="صورة للتطبيق العملي" class="fitable-image">
+                </div>
+                
+                <h4>ثانياً: CSS Filters (المرشحات البصرية)</h4>
+                <div class="controls">
+                    <label for="grayscale">Grayscale (%):</label>
+                    <input type="range" id="grayscale" min="0" max="100" value="0" step="5" oninput="applyFilterControl()">
+                    <span id="grayscaleValue">0%</span>
+
+                    <label for="blur">Blur (px):</label>
+                    <input type="range" id="blur" min="0" max="10" value="0" step="1" oninput="applyFilterControl()">
+                    <span id="blurValue">0px</span>
+                </div>
+                
+                <div id="filterImageContainer" class="filter-image-container">
+                    <img id="filterableImage" src="images/img1.webp" alt="صورة للتطبيق العملي" class="filterable-image">
+                </div>
+                
+                <p class="code-snippet">المرشحات المطبقة: <code>filter: grayscale(<span id="grayCode">0%</span>) blur(<span id="blurCode">0px</span>);</code></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2024 برنامج مدخل إلى تطوير الويب الحديث - الفصل الخامس.</p>
+        <p>هذا المختبر صُمِّم لتمكين المدرب من إبراز الفروقات الدقيقة لكل خاصية.</p>
+    </footer>
+
+    <style id="button-style"></style>
+    <style id="decor-style"></style>
+    <style id="counter-style"></style>
+    <style id="tooltip-style"></style>
+    <style id="zebra-style"></style>
+
+    <script src="js/script.js"></script>
+    <script src="js/JavaScript_codes.js"></script>
+    <script src="js/CSS_codes.js"></script>
+    <script src="js/HTML_codes.js"></script>
+</body>
+</html>
+

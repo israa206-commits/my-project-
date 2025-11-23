@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفصل الخامس - مختبرات التخطيط المتقدمة</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/HTML.css" />
+</head>
+<body>
+    <button id="back-to-top" aria-label="العودة إلى أعلى الصفحة">⬆</button>
+    <nav class="main-nav">
+        <div class="logo">
+            <span class="logo-icon">⬛</span>
+            <span>مدخل إلى تطوير الويب الحديث</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">الرئيسية</a></li>
+            <li><a href="HTML.html">HTML</a></li>
+            <li><a href="Cascading_Style_Sheet.html">CSS</a></li>
+            <li><a href="JavaScript.html">JavaScript</a></li>
+
+        </ul>
+    </nav>
+
+    <header class="hero" id="intro">
+        <div class="hero-content">
+            <p class="chapter-label">الفصل الخامس</p>
+            <h1>هندسة التخطيط: وحدات تفاعلية لكل مفهوم</h1>
+            <p>
+                هذه الصفحة عبارة عن ملعب حيّ لمفاهيم CSS المتقدمة. اختر الوحدة، بدّل القيم،
+                وراقب الاستجابة الفورية. من display إلى pseudo-elements ستتدرج بين
+                الصناديق، الطفو، التموضع، بناء القوائم، وتصميم محددات ذكية.
+            </p>
+            <div class="hero-actions">
+                <a class="btn primary" href="#display">ابدأ من خاصية display</a>
+                <a class="btn ghost" href="#position">انتقل إلى تمارين التموضع</a>
+            </div>
+        </div>
+        <form class="note-form" id="note-form">
+            <h2>دفتر الملاحظات</h2>
+            <label for="note-entry">اختر ملاحظة جاهزة لإضافتها:</label>
+            <select id="note-entry" class="choice-select">
+                <option value="">— اختر ملاحظة —</option>
+                <option value="شريط التنقل الثابت يعتمد على position: fixed و z-index مرتفع.">شريط التنقل الثابت يعتمد على position: fixed و z-index مرتفع.</option>
+                <option value="inline-block يسمح بالتجاور مع إمكانية تعديل العرض والارتفاع.">inline-block يسمح بالتجاور مع إمكانية تعديل العرض والارتفاع.</option>
+                <option value="float يُخرج العنصر من التدفق ويستدعي clearfix لاحتواء الحاوية.">float يُخرج العنصر من التدفق ويستدعي clearfix لاحتواء الحاوية.</option>
+                <option value=":hover و :focus يعطيان تغذية راجعة غنية عند التفاعل مع الروابط والأزرار.">:hover و :focus يعطيان تغذية راجعة غنية عند التفاعل مع الروابط والأزرار.</option>
+                <option value="::before و ::after تضيفان محتوىً زائفاً دون تعديل HTML.">::before و ::after تضيفان محتوىً زائفاً دون تعديل HTML.</option>
+            </select>
+            <button type="submit" class="btn secondary">إضافة للمخطط</button>
+            <ul id="note-list" aria-live="polite"></ul>
+        </form>
+    </header>
+
+    <main>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2024 برنامج مدخل إلى تطوير الويب الحديث - الفصل الخامس.</p>
+        <p>هذا المختبر صُمِّم لتمكين المدرب من إبراز الفروقات الدقيقة لكل خاصية.</p>
+    </footer>
+
+    <style id="button-style"></style>
+    <style id="decor-style"></style>
+    <style id="counter-style"></style>
+    <style id="tooltip-style"></style>
+    <style id="zebra-style"></style>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/HTML_codes.js"></script>
+</body>
+</html>
+

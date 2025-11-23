@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الفصل الخامس - مختبرات التخطيط المتقدمة</title>
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/JavaScript.css" />
+</head>
+<body>
+    <button id="back-to-top" aria-label="العودة إلى أعلى الصفحة">⬆</button>
+    <nav class="main-nav">
+        <div class="logo">
+            <span class="logo-icon">⬛</span>
+            <span>مدخل إلى تطوير الويب الحديث</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="../index.html">الرئيسية</a></li>
+            <li><a href="HTML.html">HTML</a></li>
+            <li><a href="Cascading_Style_Sheet.html">CSS</a></li>
+            <li><a href="JavaScript.html">JavaScript</a></li>
+        </ul>
+    </nav>
+
+ <header class="hero" id="intro">
+    <div class="hero-content">
+        <p class="chapter-label">الفصل السابع والثامن</p>
+        <h1>لغة المنطق: رحلة في "دماغ" المتصفح</h1>
+        <p>
+            هذه الصفحة هي مختبرك التفاعلي لتحويل الصفحات الجامدة إلى تطبيقات ذكية. 
+            بدلاً من الحفظ، جرب بنفسك كيف يفكر الحاسوب: قم بإجراء العمليات الحسابية، 
+            افحص أنواع البيانات، واختبر الشروط المنطقية مباشرة في المختبر الفوري.
+        </p>
+        <div class="hero-actions">
+            <a class="btn primary" href="#variables-section">ابدأ رحلة المتغيرات</a>
+            <a class="btn ghost" href="#functions-section">اقفز إلى الدوال</a>
+        </div>
+    </div>
+    
+    <!-- القسم الجديد: المختبر الفوري بدلاً من المفكرة -->
+    <div class="live-console-wrapper">
+        <div class="console-window">
+            <div class="window-bar">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="window-title">JS Live Console 💻</span>
+            </div>
+            
+            <div class="console-body" id="consoleBody">
+                <div class="log-entry system">// أهلاً بك! هذا مختبر JS المصغر.</div>
+                <div class="log-entry system">// جرب كتابة: 5 + 10 أو typeof "Hello"</div>
+            </div>
+            
+            <form class="console-input-group" id="consoleForm">
+                <span class="prompt">></span>
+                <input type="text" id="consoleInput" placeholder="اكتب كود JS هنا..." autocomplete="off">
+                <button type="submit" class="run-btn">نفذ ↵</button>
+            </form>
+        </div>
+        
+        <!-- أزرار سريعة للتجربة -->
+        <div class="quick-snippets">
+            <span>جرب بضغطة زر:</span>
+            <button onclick="runSnippet('typeof 100')">فحص رقم</button>
+            <button onclick="runSnippet('10 === \'10\'')">مقارنة صارمة</button>
+            <button onclick="runSnippet('new Date().getFullYear()')">السنة الحالية</button>
+            <button onclick="runSnippet('Math.random()')">رقم عشوائي</button>
+        </div>
+    </div>
+</header>
+
+    <main>
+
+        <!-- ========================= ١. قسم المتغيرات (Variables) ========================= -->
+        <section class="section lesson-section" id="variables-section">
+            <h2>١. JS Variables (المتغيرات) - صناديق الذاكرة</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> المتغير هو مساحة في الذاكرة نمنحها اسماً لنخزن فيها بيانات. في JavaScript الحديثة، ودعنا <code>var</code> ونستخدم:</p>
+                <ul>
+                    <li><code>let</code>: للقيم التي <strong>ستتغير</strong> لاحقاً (مثل: النتيجة، العداد).</li>
+                    <li><code>const</code>: للقيم <strong>الثابتة</strong> التي لا يجب أن تتغير أبداً (مثل: قيمة PI، رابط الموقع).</li>
+                </ul>
+                    </div>
+            
+            <div class="interactive-area variables-demo">
+                <h3>التطبيق العملي: محاكاة الذاكرة (Memory Simulator)</h3>
+                <p>جرب إنشاء متغيرات ومحاولة تغيير قيمها لترى كيف يتصرف المتصفح.</p>
+                
+                <div class="memory-container">
+                    <!-- صندوق تجربة let -->
+                    <div class="memory-box let-box">
+                        <h4>تجربة <code>let</code></h4>
+                        <div class="code-display">
+                            let score = <span id="letValueDisplay">0</span>;
+                        </div>
+                        <div class="controls">
+                            <button onclick="updateLetVariable()">score = 10 (تحديث القيمة)</button>
+                            <button onclick="resetLetVariable()">score = 0 (إعادة ضبط)</button>
+                        </div>
+                        <p id="letResult" class="result-msg"></p>
+                    </div>
+
+                    <!-- صندوق تجربة const -->
+                    <div class="memory-box const-box">
+                        <h4>تجربة <code>const</code></h4>
+                        <div class="code-display">
+                            const pi = <span id="constValueDisplay">3.14</span>;
+                        </div>
+                        <div class="controls">
+                            <button onclick="tryUpdateConstVariable()">pi = 3.15 (محاولة تحديث)</button>
+                        </div>
+                        <p id="constResult" class="result-msg"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ٢. قسم أنواع البيانات (Data Types) ========================= -->
+        <section class="section lesson-section" id="datatypes-section">
+            <h2>٢. JS Data Types (أنواع البيانات)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> في البرمجة، لا يعامل الحاسوب كل البيانات بنفس الطريقة. هو يميز بين:</p>
+                <ul>
+                    <li><strong>String (نص):</strong> أي شيء بين علامات تنصيص <code>" "</code> أو <code>' '</code>. مثال: <code>"Ahmed"</code>.</li>
+                    <li><strong>Number (رقم):</strong> الأرقام للعمليات الحسابية (بدون تنصيص). مثال: <code>2024</code>.</li>
+                    <li><strong>Boolean (منطقي):</strong> إما <code>true</code> (صح) أو <code>false</code> (خطأ). تُستخدم للقرارات.</li>
+                    <li><strong>Undefined:</strong> صندوق فارغ لم نضع فيه شيئاً بعد.</li>
+                </ul>
+                [صورة توضح أنواع البيانات في الجافا سكريبت]
+            </div>
+            
+            <div class="interactive-area types-demo">
+                <h3>التطبيق العملي: فاحص الأنواع (Type Inspector)</h3>
+                <p>اضغط على القيم المختلفة أدناه لإدخالها في المتغير <code>data</code> وشاهد كيف يكتشف المتصفح نوعها.</p>
+                
+                <div class="inspector-container">
+                    <!-- شاشة الكود -->
+                    <div class="code-display">
+                        <span class="keyword">let</span> data = <span id="dataValue" class="value-placeholder">...</span>;
+                        <br>
+                        <span class="comment">// Result of typeof data:</span>
+                        <br>
+                        <span class="keyword">console</span>.<span class="function">log</span>(<span class="keyword">typeof</span> data); 
+                        <span class="comment">Output: <span id="typeOutput" class="type-badge">...</span></span>
+                    </div>
+
+                    <!-- أزرار التحكم -->
+                    <div class="controls type-controls">
+                        <label>أدخل قيمة:</label>
+                        <!-- Strings -->
+                        <button onclick="analyzeType('Hello JS', 'string')">"Hello JS"</button>
+                        <button onclick="analyzeType('100', 'string')">"100" (نص)</button>
+                        
+                        <!-- Numbers -->
+                        <button onclick="analyzeType(2025, 'number')">2025</button>
+                        <button onclick="analyzeType(99.9, 'number')">99.9</button>
+                        
+                        <!-- Booleans -->
+                        <button onclick="analyzeType(true, 'boolean')">true</button>
+                        <button onclick="analyzeType(false, 'boolean')">false</button>
+                        
+                        <!-- Special -->
+                        <button onclick="analyzeType(undefined, 'undefined')">undefined</button>
+                        <button onclick="analyzeType(null, 'object')">null</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ٣. قسم العمليات (Operators) ========================= -->
+        <section class="section lesson-section" id="operators-section">
+            <h2>٣. JS Operators (العمليات)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> لتشغيل المنطق، نحتاج إلى إجراء عمليات على البيانات:</p>
+                <ul>
+                    <li><strong>Arithmetic (حسابية):</strong> الجمع <code>+</code>، الطرح <code>-</code>، الضرب <code>*</code>، القسمة <code>/</code>، وباقي القسمة <code>%</code>.</li>
+                    <li><strong>Comparison (مقارنة):</strong>
+                        <ul>
+                            <li><code>==</code>: تقارن القيمة فقط (تسمح بتحويل النوع تلقائياً). <span class="error-text">غير مفضلة</span>.</li>
+                            <li><code>===</code> <strong>(الصارمة):</strong> تقارن <strong>القيمة والنوع</strong> معاً. <span class="success-text">هذه هي المعتمدة دائماً</span>.</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+            </div>
+            
+            <div class="interactive-area operators-demo">
+                <!-- الجزء الأول: العمليات الحسابية -->
+                <h3>أولاً: Arithmetic Playground (العمليات الحسابية)</h3>
+                <div class="calc-container">
+                    <input type="number" id="num1" placeholder="x" value="10">
+                    <div class="ops-buttons">
+                        <button onclick="calculate('+')">+</button>
+                        <button onclick="calculate('-')">-</button>
+                        <button onclick="calculate('*')">*</button>
+                        <button onclick="calculate('/')">/</button>
+                        <button onclick="calculate('%')">%</button>
+                    </div>
+                    <input type="number" id="num2" placeholder="y" value="3">
+                    <span class="equals">=</span>
+                    <span id="calcResult" class="result-badge">...</span>
+                </div>
+
+                <hr style="margin: 30px 0; border-color: #444;">
+
+                <!-- الجزء الثاني: المقارنة الصارمة -->
+                <h3>ثانياً: The Equality Lab (مختبر المقارنة)</h3>
+                <p>قارن بين الرقم <code>5</code> والنص <code>"5"</code> لترى الفرق الكارثي بين <code>==</code> و <code>===</code>.</p>
+                
+                <div class="compare-container">
+                    <div class="compare-box">
+                        <input type="text" id="val1" value="5" readonly>
+                        <span class="type-tag number-tag">Number</span>
+                    </div>
+                    
+                    <div class="ops-buttons">
+                        <button onclick="compareValues('==')" class="warning-btn">==</button>
+                        <button onclick="compareValues('===')" class="success-btn">===</button>
+                    </div>
+
+                    <div class="compare-box">
+                        <input type="text" id="val2" value="5" readonly>
+                        <span class="type-tag string-tag">String " "</span>
+                    </div>
+                </div>
+                
+                <div class="code-display" style="text-align: center; margin-top: 15px;">
+                    <span id="compareCode">5 == "5"</span> 
+                    👉 <span id="compareResult" class="result-badge">...</span>
+                    <p id="compareExplain" class="explain-text"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ٤. قسم النصوص (Strings) ========================= -->
+        <section class="section lesson-section" id="strings-section">
+            <h2>٤. JS Strings & Template Literals (النصوص والقوالب)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> النصوص هي سلسلة من الحروف. في الماضي، كنا ندمج النصوص والمتغيرات بصعوبة باستخدام علامة الجمع <code>+</code>.</p>
+                <p><strong>الطريقة الحديثة (Template Literals):</strong> نستخدم الـ Backticks (<code>` `</code>) بدلاً من علامات التنصيص العادية. هذا يسمح لنا بـ:</p>
+                <ul>
+                    <li>إقحام المتغيرات مباشرة باستخدام <code>${variable}</code>.</li>
+                    <li>كتابة نصوص متعددة الأسطر بسهولة.</li>
+                </ul>
+                [صورة تبين الفرق بين دمج النصوص التقليدي واستخدام القوالب النصية]
+            </div>
+            
+            <div class="interactive-area strings-demo">
+                <h3>التطبيق العملي: Bio Generator (مولد التعريف)</h3>
+                <p>أدخل بياناتك لترى كيف يتم دمجها في النص بالطريقتين.</p>
+                
+                <div class="input-group">
+                    <input type="text" id="userName" placeholder="Name (e.g., Sarah)" value="Sarah">
+                    <input type="number" id="userAge" placeholder="Age" value="25">
+                    <input type="text" id="userJob" placeholder="Job" value="Developer">
+                </div>
+
+                <div class="controls">
+                    <button onclick="generateString('old')">Old Way (Concatenation +)</button>
+                    <button onclick="generateString('modern')">Modern Way (Template Literals `)</button>
+                </div>
+
+                <!-- شاشة عرض الكود والنتيجة -->
+                <div class="code-result-container">
+                    <div class="code-display">
+                        <span class="comment">// The Code:</span><br>
+                        <span class="keyword">let</span> message = <span id="stringCode" class="string-code">...</span>;
+                    </div>
+                    
+                    <div class="result-box">
+                        <span class="comment">// The Result:</span><br>
+                        <span id="stringResult">...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ١. قسم اتخاذ القرارات (Conditionals) ========================= -->
+        <section class="section lesson-section" id="conditionals-section">
+            <h2>١. Conditionals (اتخاذ القرارات) - if...else</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> البرمجة هي محاكاة للمنطق البشري. نستخدم الشروط لتنفيذ مسارات مختلفة للكود.</p>
+                <ul>
+                    <li><strong><code>if...else</code>:</strong> إذا تحقق الشرط، نفذ (أ)، وإلا نفذ (ب).</li>
+                    <li><strong>Ternary Operator (<code>? :</code>):</strong> صيغة مختصرة جداً، مفيدة في React: <br> <code>Condition ? True_Value : False_Value</code></li>
+                </ul>
+                    </div>
+            
+            <div class="interactive-area decisions-demo">
+                <h3>التطبيق العملي: الحارس الرقمي (The Digital Bouncer)</h3>
+                <p>أدخل العمر لترى كيف يقرر الكود السماح بالدخول أم لا.</p>
+                
+                <div class="bouncer-container">
+                    <div class="input-area">
+                        <label>Enter Age:</label>
+                        <input type="number" id="ageInput" placeholder="18" value="16">
+                        <button onclick="checkAccess()">Check Access 🕵️‍♂️</button>
+                    </div>
+
+                    <!-- عرض النتيجة -->
+                    <div id="accessResult" class="access-display denied">
+                        ⛔ Access Denied (ممنوع الدخول)
+                    </div>
+
+                    <!-- عرض الكود الذي تم تنفيذه -->
+                    <div class="code-simulation">
+                        <p><strong>Logic Executed:</strong></p>
+                        <div class="code-block">
+                            <span class="keyword">if</span> (age >= <span class="number">18</span>) {<br>
+                            &nbsp;&nbsp;status = <span class="string">"Allowed"</span>;<br>
+                            } <span class="keyword">else</span> {<br>
+                            &nbsp;&nbsp;status = <span class="string">"Denied"</span>;<br>
+                            }
+                        </div>
+                        <p><strong>Ternary Version:</strong></p>
+                        <div class="code-block">
+                            let status = (age >= 18) ? <span class="string">"Allowed"</span> : <span class="string">"Denied"</span>;
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= ٢. قسم التكرارات الشامل (Loops Syntax & Lab) ========================= -->
+        <section class="section lesson-section" id="all-loops-section">
+            <h2>٢. Loops Laboratory (مختبر الحلقات الشامل)</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> اختر نوع الحلقة المناسب بناءً على المنطق الذي تحتاجه:</p>
+            </div>
+            
+            <div class="interactive-area loops-lab">
+                
+                <!-- 1. For Loop Demo -->
+                <div class="loop-card">
+                    <h3>1. For Loop (العداد)</h3>
+                    <p>تستخدم عندما نعرف عدد التكرارات.</p>
+                    
+                    <!-- Syntax Box -->
+                    <div class="syntax-box">
+                        <span class="keyword">for</span> (<span class="keyword">let</span> i = 0; i < <span class="number">5</span>; i++) {<br>
+                        &nbsp;&nbsp;<span class="comment">// Code to repeat</span><br>
+                        }
+                    </div>
+
+                    <div class="controls">
+                        <label>Count up to:</label>
+                        <input type="number" id="forLimit" value="5" min="1" max="10">
+                        <button onclick="runForLoop()" class="loop-btn for-btn">Run For Loop</button>
+                    </div>
+                    <div id="forOutput" class="loop-output-box"></div>
+                </div>
+
+                <!-- 2. While Loop Demo -->
+                <div class="loop-card">
+                    <h3>2. While Loop (الشرط)</h3>
+                    <p>تستمر طالما الشرط (True).</p>
+
+                    <!-- Syntax Box -->
+                    <div class="syntax-box">
+                        <span class="keyword">while</span> (fuel < <span class="number">100</span>) {<br>
+                        &nbsp;&nbsp;<span class="comment">// Keep filling</span><br>
+                        &nbsp;&nbsp;fuel++;<br>
+                        }
+                    </div>
+
+                    <div class="controls">
+                        <div class="fuel-tank-container">
+                            <div id="fuelLevel" class="fuel-level" style="width: 0%;">0%</div>
+                        </div>
+                        <button onclick="runWhileLoop()" class="loop-btn while-btn">Start Filling (While < 100%)</button>
+                    </div>
+                    <div id="whileOutput" class="loop-output-box">Waiting to start...</div>
+                </div>
+
+                <!-- 3. Do...While Loop Demo -->
+                <div class="loop-card">
+                    <h3>3. Do...While Loop (مرة واحدة على الأقل)</h3>
+                    <p>تنفذ الكود أولاً، ثم تتحقق من الشرط.</p>
+
+                    <!-- Syntax Box -->
+                    <div class="syntax-box">
+                        <span class="keyword">do</span> {<br>
+                        &nbsp;&nbsp;<span class="comment">// Roll Dice 🎲</span><br>
+                        } <span class="keyword">while</span> (result !== <span class="number">6</span>);
+                    </div>
+
+                    <div class="controls">
+                        <div id="dice" class="dice">🎲</div>
+                        <button onclick="runDoWhileLoop()" class="loop-btn dowhile-btn">Roll until 6</button>
+                    </div>
+                    <div id="doWhileOutput" class="loop-output-box"></div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================= ٣. قسم الدوال (Functions) ========================= -->
+        <section class="section lesson-section" id="functions-section">
+            <h2>٣. Functions (الدوال) - مصنع الأوامر</h2>
+            <div class="theory">
+                <p><strong>الشرح النظري:</strong> الدالة هي "مصنع صغير": تستقبل مدخلات (Parameters)، تعالجها، وتعيد مخرجات (Return Value). هذا يطبق مبدأ <strong>DRY</strong> ويجعل الكود قابلاً لإعادة الاستخدام.</p>
+                <ul>
+                    <li><strong>Traditional Function:</strong> الطريقة الكلاسيكية للتعريف.</li>
+                    <li><strong>Arrow Function (ES6):</strong> الطريقة الحديثة والمختصرة، وهي أساسية في React.</li>
+                </ul>
+            </div>
+            
+            <div class="interactive-area functions-lab">
+                <h3>التطبيق العملي: The Rectangle Factory (مصنع المستطيلات)</h3>
+                <p>استخدم الدوال لحساب المساحة ورسم المستطيل بناءً على المدخلات.</p>
+
+                <div class="functions-container">
+                    <!-- 1. Traditional Function Card -->
+                    <div class="function-card traditional-card">
+                        <div class="card-header">
+                            <h4>1. Traditional Function</h4>
+                            <span class="badge">Classic</span>
+                        </div>
+                        
+                        <!-- Syntax -->
+                        <div class="syntax-box">
+                            <span class="keyword">function</span> <span class="function">calcArea</span>(w, h) {<br>
+                            &nbsp;&nbsp;<span class="keyword">let</span> area = w * h;<br>
+                            &nbsp;&nbsp;<span class="keyword">return</span> area;<br>
+                            }
+                        </div>
+
+                        <div class="controls">
+                            <input type="number" id="widthTrad" placeholder="Width" value="10">
+                            <span class="math-sign">×</span>
+                            <input type="number" id="heightTrad" placeholder="Height" value="5">
+                            <button onclick="runTraditionalFunc()" class="func-btn">Call Function()</button>
+                        </div>
+                        <div class="result-display">Result: <span id="resTrad">...</span></div>
+                    </div>
+
+                    <!-- 2. Arrow Function Card -->
+                    <div class="function-card arrow-card">
+                        <div class="card-header">
+                            <h4>2. Arrow Function (ES6)</h4>
+                            <span class="badge modern">Modern</span>
+                        </div>
+
+                        <!-- Syntax -->
+                        <div class="syntax-box">
+                            <span class="keyword">const</span> <span class="function">calcArea</span> = (w, h) => {<br>
+                            &nbsp;&nbsp;<span class="keyword">return</span> w * h;<br>
+                            };
+                        </div>
+
+                        <div class="controls">
+                            <input type="number" id="widthArrow" placeholder="Width" value="8">
+                            <span class="math-sign">×</span>
+                            <input type="number" id="heightArrow" placeholder="Height" value="6">
+                            <button onclick="runArrowFunc()" class="func-btn modern-btn">Call Function()</button>
+                        </div>
+                        <div class="result-display">Result: <span id="resArrow">...</span></div>
+                    </div>
+                </div>
+
+                <!-- منطقة الرسم المرئي (Visual Output) -->
+                <div class="visual-output">
+                    <h4>Visual Output (المخرجات البصرية)</h4>
+                    <div id="drawingArea" class="drawing-area">
+                        <!-- سيتم رسم المستطيل هنا -->
+                        <div id="visualRect" class="visual-rect"></div>
+                    </div>
+                    <p id="visualDimensions">Dimensions: 0 x 0</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2024 برنامج مدخل إلى تطوير الويب الحديث - الفصل الخامس.</p>
+        <p>هذا المختبر صُمِّم لتمكين المدرب من إبراز الفروقات الدقيقة لكل خاصية.</p>
+    </footer>
+
+    <style id="button-style"></style>
+    <style id="decor-style"></style>
+    <style id="counter-style"></style>
+    <style id="tooltip-style"></style>
+    <style id="zebra-style"></style>
+
+    <script src="../js/script.js"></script>
+    <script src="../js/JavaScript_codes.js"></script>
+</body>
+</html>
+
